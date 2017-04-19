@@ -1,1 +1,2 @@
-Welcome to the learning-process wiki!
+用于记录学习前端的过程。
+---------------
