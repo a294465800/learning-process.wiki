@@ -93,3 +93,13 @@ function getPos(ev){
     return {x: ev.clientX + scrollLeft, y: ev.clientY + scrollTop}; //通过json返回,用json.x引用
 }
 ```
+### 绑定事件函数
+```javascript
+function myAddEvent(obj, ev, fn){
+    if(obj.attachEvent){
+        obj.attachEvent('on'+ev, fn);   //attachEvent适合IE，事件需加on
+    }else{
+	obj.addEventListener(ev, fn, false);   //addEventListener适合火狐、谷歌，事件不加on
+    }
+}
+```
