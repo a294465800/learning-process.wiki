@@ -177,3 +177,53 @@ if(t < 50){
     t = document.documentElement.clientHeight - oDiv.offsetHeight;
 }
 ```
+### 创建Ajax步骤，封装函数
+1. 创建Ajax对象
+2. 连接到服务器
+3. 发送请求（告诉服务器要哪个文件）
+4. 接收返回值
+```javascript
+function ajax(url, fnSucc, fnFaild){
+    //1.创建Ajax对象
+    if(window.XMLHttpRequest){
+        //留意window的作用，在今日小知识处有解释
+	//只兼容非IE6
+	var oAjax = new XMLHttpRequest();
+    }else{
+	//IE6
+	var oAjax = new ActiveObject("Microsoft.XMLHTTP");
+    }
+			
+    //2.连接服务
+    //open(方法(get/post), 文件名, 异步传输)
+    //同步：事情一件件来
+    //异步：多个事情一起来做
+    oAjax.open('GET',url, true);  //true说明是异步
+	
+    //3.发送请求
+    oAjax.send();
+	
+    //4.接收返回
+    oAjax.onreadystatechange = function(){
+	//oAjax.readyState     浏览器和服务器进行到哪一步了
+	/*
+	0   （未初始化）还没有调用open()方法
+	1   （载入）已调用send()方法，正在发送请求
+	2   （载入完成）send()方法完成，已收到全部相应内容（原始数据，可能是压缩过的可能是加密过的，无法直接用）
+	3   （解析）正在解析响应内容
+	4   （完成）响应内容解析完成，可以在客户端调用了
+	*/
+	if(oAjax.readyState == 4){
+            //读取完成，不代表成功
+	    if(oAjax.status == 200){
+                //200代表成功
+		fnSucc(oAjax.responseText);   //读取文本内容
+	    }else{
+		if(fnFaild){
+		    fnFaild(oAjax.status);   //失败后的函数输出，比如404
+		}
+	    }
+	}
+    };
+};
+```
