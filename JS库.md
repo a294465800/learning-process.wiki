@@ -103,3 +103,77 @@ function myAddEvent(obj, ev, fn){
     }
 }
 ```
+### 完美拖拽函数
+>主要原理：<br>
+1.距离不变<br>
+鼠标离窗口的距离x,y是固定的，然后窗口的坐标是鼠标移动的坐标加上鼠标离窗口的距离。<br>
+2.需要运用onmousemove,onmousedown,onmouseup三个事件,down事件绑定在窗口，up,move绑定给document。<br>
+```javascript
+window.onload = function (){
+    var oDiv = document.getElementById('div1');
+    var disX = 0;
+    var disY = 0;
+    oDiv.onmousedown = function (ev){
+        //IE、FF、Chrome的down都是绑定在Div上
+        var oEvent = ev || event;
+        disX = oEvent.clientX - oDiv.offsetLeft;
+        disY = oEvent.clientY - oDiv.offsetTop;		
+        if(oDiv.setCapture){
+            //IE专用事件捕获
+            oDiv.onmousemove = mouseMove;             //IE事件绑定在Div上
+            oDiv.onmouseup = mouseUp;
+            oDiv.setCapture();
+        }else{
+	    //Chrome、FF
+	    document.onmousemove = mouseMove;      //事件绑在document上
+	    document.onmouseup = mouseUp;
+        }
+		
+        function mouseMove(ev){
+            //通用函数，鼠标move
+            var oEvent = ev || event;
+            var l = oEvent.clientX - disX;
+            var t = oEvent.clientY - disY;
+            if(l<0){
+                //限制窗口位置，不能脱离可视区
+                l=0;
+            }else if(l>document.documentElement.clientWidth-oDiv.offsetWidth){
+                l=document.documentElement.clientWidth-oDiv.offsetWidth;
+            }
+            if(t<0){
+                t=0;
+            }else if(t>document.documentElement.clientHeight-oDiv.offsetHeight){
+	       t=document.documentElement.clientHeight-oDiv.offsetHeight;
+            }
+            oDiv.style.left = l + 'px';
+            oDiv.style.top = t + 'px';
+        }
+		
+        function mouseUp(){
+            //通用函数，鼠标松开
+            this.onmousemove = null;
+            this.onmouseup = null;
+            if(oDiv.releaseCapture){
+                //假如有事件捕获函数
+                oDiv.releaseCapture();        //就解除事件捕获
+            }
+        }	
+        return false;	//chrome、ff、IE9阻止默认事件
+    }
+}
+```
+>磁性吸附（简单但有用的修改）<br>
+仅修改限制窗口位置部分<br>
+```javascript
+if(l < 50){
+    //当距离小于50时吸附
+    l = 0;
+}else if(l > document.documentElement.clientWidth - oDiv.offsetWidth - 50){
+    l = document.documentElement.clientWidth - oDiv.offsetWidth;
+}
+if(t < 50){
+    t = 0;
+}else if(t > document.documentElement.clientHeight - oDiv.offsetHeight - 50){
+    t = document.documentElement.clientHeight - oDiv.offsetHeight;
+}
+```
