@@ -227,3 +227,32 @@ function ajax(url, fnSucc, fnFaild){
     };
 };
 ```
+### cookie失效日期
+```javascript
+function setCookie(name, value, iDay){
+    var oDate = new Date();              
+    oDate.setDate(oDate.getDate()+iDay);         //获得iDay后的日期
+    document.cookie = name + '=' + value + ';expires=' + oDate;       //记得expires不要拼错
+}
+```
+### cookie获取
+```javascript
+function getCookie(name){
+    var arr = document.cookie.split('; ');        //根据cookie的存放格式，拆分（分号+空格） 
+    for(var i = 0;i < arr.length;i++){
+        //arr[0]的值是 ”名字=值“这种格式
+	var arr2 = arr[i].split('=');              //把单个arr[i]根据“=”再拆分	
+	if(arr2[0] == name){
+            //arr2[0]  是名字；   arr2[1]是值；arr2一共就两个
+	    return arr2[1];
+	}
+    }
+    return '';      //找不到返回空，可设置成其他值
+}
+```
+### 删除cookie
+```javascript
+function removeCookie(name)    {
+    setCookie(name, 1, -1);         //通过设置失效时间为-1，让cookie直接过期，浏览器自动删除
+}
+```
