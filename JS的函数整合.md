@@ -25,3 +25,24 @@ json={a:12,b:13,c:22}<br>
 >1.先把元素从原有父节点中删除<br>
 2.添加到新的父节点之上
 *******
+## 字符串操作
+### search
+```javascript
+var str = 'abcdef';
+alert(str.search('b'));       //查找到就返回位置，找不到返回-1
+```
+### substring
+```javascript
+alert(str.substring(2,5));    //截取字符串（起点，终点），输出cde，不包括结束位置
+alert(str.substring(1));      //截取从1开始的所有字符串（不给终点）
+```
+### charAt
+```javascript
+alert(str.charAt(3));          //返回字符串的某一位
+```
+### split
+```javascript
+var str = '12-56-aaa-89';
+var arr = str.split('-');            //切分字符串
+alert(arr);             //输出为12,56，aaa，89
+```
