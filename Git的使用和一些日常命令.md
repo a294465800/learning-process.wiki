@@ -10,7 +10,7 @@
 ### 配置 Git
 运行一下Git配置命令。如果使用的文本编辑器不是Sublime，或者Sublime安装在其他位置中，则需要修改第一条命令。有关适用于其他多个常见文本编辑器的正确命令，请看[这里](https://help.github.com/articles/associating-text-editors-with-git/)。对于任何其他编辑器，你需要从Git Bash启动该编辑器时使用的命令。
 ```bash
-git config --global core.editor ""C://Program Files/Sublime Text 2/sublime_text.exe" -n -w"
+git config --global core.editor "'C://Program Files/Sublime Text 2/sublime_text.exe' -n -w"
 git config --global push.default upstream
 git config --global merge.conflictstyle diff3
 ```
@@ -22,7 +22,7 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 ### 重新启动Git Bash
 必须关闭Git Bash，然后重新打开它，这样所有更改才会生效。
 
-## Git的初始操作
+## 二、Git的初始操作
 1. git init    
 初始化仓库
 2. git log    
