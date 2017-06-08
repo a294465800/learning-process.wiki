@@ -21,3 +21,13 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 ```
 ### 重新启动Git Bash
 必须关闭Git Bash，然后重新打开它，这样所有更改才会生效。
+
+## Git的初始操作
+1. git init    
+初始化仓库
+2. git log    
+查看当前所有commit的信息（如果有）。
+3. git status    
+查看当前git状态：缓存区、最后提交的commit等。
+4. git add **/directory**    
+把需要提交的文件预提交到缓存区做准备，这时候可以通过git status查看到缓存区的数据。
