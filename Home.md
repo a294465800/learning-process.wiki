@@ -22,3 +22,4 @@
 2. [JS的函数整合](https://github.com/a294465800/learning-process/wiki/JS%E7%9A%84%E5%87%BD%E6%95%B0%E6%95%B4%E5%90%88)
 3. [学习用——网站博客](https://github.com/a294465800/learning-process/wiki/%E5%AD%A6%E4%B9%A0%E7%94%A8%E2%80%94%E2%80%94%E7%BD%91%E7%AB%99%E5%8D%9A%E5%AE%A2)
 4. [无版权图片网站](https://github.com/a294465800/learning-process/wiki/%E6%97%A0%E7%89%88%E6%9D%83%E5%9B%BE%E7%89%87%E7%BD%91%E7%AB%99)
+5. [Git的使用和一些日常命令](https://github.com/a294465800/learning-process/wiki/Git%E7%9A%84%E4%BD%BF%E7%94%A8%E5%92%8C%E4%B8%80%E4%BA%9B%E6%97%A5%E5%B8%B8%E5%91%BD%E4%BB%A4)
