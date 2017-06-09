@@ -30,4 +30,17 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 3. git status    
 查看当前git状态：缓存区、最后提交的commit等。
 4. git add **/directory**    
-把需要提交的文件预提交到缓存区做准备，这时候可以通过git status查看到缓存区的数据。
+把需要提交的文件预提交到缓存区做准备，这时候可以通过git status查看到缓存区的数据。可以用 `git add *`来提交所有更改过的。
+5. git commit    
+提交在缓存区的修改，输入后提示添加本次修改的备注，但可以通过`git commit -m "remark"`命令来一步到位。
+6. git diff    
+用来比较修改的文件。
+* 当用来比较修改过的文件与缓存区的文件之间的差异时，可以直接用`git diff`，因为不是commit过的文件是没有id供比较的。
+* 如果是想比较缓存区和commit区的文件差异，使用`git diff --staged`。
+* 比较commit区域的文件差异，使用`git diff /id /id`。
+7. git reset    
+放弃工作目录或者暂存区的更改，使用`git reset --hard`。**注意：此操作无法恢复！**
+8. git checkout
+切换分支或者查看旧版本。对其中一个commit使用的话，可以舍弃工作目录中的更改。
+9. git branch
+查看当前存在的分支。可以用`git branch branch_name`来切换当前分支。
