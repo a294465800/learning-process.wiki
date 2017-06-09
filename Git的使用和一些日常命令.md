@@ -44,3 +44,7 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 切换分支或者查看旧版本。对其中一个commit使用的话，可以舍弃工作目录中的更改。
 9. git branch
 查看当前存在的分支。可以用`git branch branch_name`来切换当前分支。
+10. git log --graph --oneline master othersBranch    
+展示分支信息。
+11. git checkout -b new_branch_name    
+为分离的HEAD创建一个新的分支，然后切换并保存在这个新的分支上。
