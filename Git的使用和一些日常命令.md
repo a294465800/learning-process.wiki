@@ -39,9 +39,9 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 * 如果是想比较缓存区和commit区的文件差异，使用`git diff --staged`。
 * 比较commit区域的文件差异，使用`git diff /id /id`。
 7. git reset    
-放弃工作目录或者暂存区的更改，使用`git reset --hard`。**注意：此操作无法恢复！**
+放弃工作目录或者暂存区的更改，使用`git reset --hard commit[id]`。**注意：此操作无法恢复！**
 8. git checkout
-切换分支或者查看旧版本。对其中一个commit使用的话，可以舍弃工作目录中的更改。
+切换分支或者查看旧版本。对其中一个commit使用的话，可以回退到对应提交。
 9. git branch
 查看当前存在的分支。可以用`git branch branch_name`来切换当前分支。
 10. git log --graph --oneline master othersBranch    
