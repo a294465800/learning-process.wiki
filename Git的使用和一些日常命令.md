@@ -26,7 +26,8 @@ alias subl="C:/Program\ Files/Sublime\ Text\ 2/sublime_text.exe"
 1. git init    
 初始化仓库
 2. git log    
-查看当前所有commit的信息（如果有）。
+查看当前所有commit的信息（如果有）。    
+`git log -n 1`查看最新一条commit。
 3. git status    
 查看当前git状态：缓存区、最后提交的commit等。
 4. git add **/directory**    
